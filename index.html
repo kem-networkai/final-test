@@ -1,0 +1,585 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>고양이 행동 도감</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+    <!-- ① 배경: 방 안 풍경 (캣타워, 챗바퀴 등) -->
+    <div class="scene" aria-hidden="true">
+        <svg viewBox="0 0 1600 900" preserveAspectRatio="xMidYMax slice" xmlns="http://www.w3.org/2000/svg">
+            <defs>
+                <pattern id="dots" width="60" height="60" patternUnits="userSpaceOnUse">
+                    <circle cx="30" cy="30" r="3" fill="#f2dcb5" />
+                </pattern>
+            </defs>
+
+            <!-- 벽 -->
+            <rect width="1600" height="740" fill="#fbefd9" />
+            <rect width="1600" height="740" fill="url(#dots)" />
+
+            <!-- 창문 -->
+            <rect x="420" y="100" width="200" height="190" rx="12" fill="#cfe9f2" stroke="#b08a5e" stroke-width="10" />
+            <line x1="520" y1="100" x2="520" y2="290" stroke="#b08a5e" stroke-width="8" />
+            <line x1="420" y1="195" x2="620" y2="195" stroke="#b08a5e" stroke-width="8" />
+
+            <!-- 바닥 -->
+            <rect y="725" width="1600" height="18" fill="#c9996a" />
+            <rect y="743" width="1600" height="157" fill="#e2b98a" />
+            <g stroke="#d3a674" stroke-width="3">
+                <line x1="0" y1="800" x2="1600" y2="800" />
+                <line x1="0" y1="860" x2="1600" y2="860" />
+            </g>
+
+            <!-- 러그 -->
+            <ellipse cx="660" cy="830" rx="400" ry="52" fill="#f2a79b" opacity=".55" />
+            <ellipse cx="660" cy="830" rx="320" ry="38" fill="#f7c4b9" opacity=".6" />
+
+            <!-- 캣타워 -->
+            <rect x="60" y="800" width="300" height="40" rx="10" fill="#c58f5b" />
+            <rect x="170" y="430" width="40" height="372" fill="#e8cf9a" />
+            <g stroke="#c9ae78" stroke-width="4">
+                <line x1="170" y1="460" x2="210" y2="460" />
+                <line x1="170" y1="490" x2="210" y2="490" />
+                <line x1="170" y1="520" x2="210" y2="520" />
+                <line x1="170" y1="550" x2="210" y2="550" />
+                <line x1="170" y1="580" x2="210" y2="580" />
+            </g>
+            <rect x="90" y="400" width="200" height="30" rx="10" fill="#c58f5b" />
+            <polygon points="105,600 190,550 275,600" fill="#c58f5b" stroke="#c58f5b" stroke-width="8"
+                stroke-linejoin="round" />
+            <rect x="115" y="600" width="150" height="150" rx="12" fill="#f4d9a4" />
+            <path d="M155 750 v-45 a35 35 0 0 1 70 0 v45 z" fill="#7a4f33" />
+            <rect x="105" y="750" width="170" height="16" rx="8" fill="#c58f5b" />
+            <!-- 매달린 공 -->
+            <line x1="260" y1="430" x2="260" y2="500" stroke="#8a6a4a" stroke-width="3" />
+            <circle cx="260" cy="516" r="16" fill="#ef9a82" />
+
+            <!-- 고양이 챗바퀴 -->
+            <circle cx="1000" cy="620" r="120" fill="#ffffff" fill-opacity=".35" stroke="#9c7a56" stroke-width="16" />
+            <circle cx="1000" cy="620" r="95" fill="none" stroke="#d9b98f" stroke-width="6" />
+            <g stroke="#b99468" stroke-width="8" stroke-linecap="round">
+                <line x1="1000" y1="500" x2="1000" y2="740" />
+                <line x1="880" y1="620" x2="1120" y2="620" />
+                <line x1="915" y1="535" x2="1085" y2="705" />
+                <line x1="1085" y1="535" x2="915" y2="705" />
+            </g>
+            <circle cx="1000" cy="620" r="16" fill="#9c7a56" />
+            <path d="M1000 620 L945 772 M1000 620 L1055 772" stroke="#9c7a56" stroke-width="14"
+                stroke-linecap="round" />
+            <rect x="925" y="768" width="150" height="14" rx="7" fill="#9c7a56" />
+
+            <!-- 털실 뭉치 -->
+            <circle cx="1090" cy="800" r="26" fill="#ef9a82" />
+            <path d="M1068 792 q22 -10 44 6 M1066 806 q24 -12 48 4" stroke="#d9776a" stroke-width="3" fill="none" />
+        </svg>
+    </div>
+
+    <!-- ② 화면 내용 -->
+    <div class="home">
+
+        <!-- 왼쪽: 클릭 가능한 고양이 -->
+        <section class="cat-stage">
+            <p class="hint">Click the cat's ears, eyes, or tail</p>
+
+            <svg class="cat" viewBox="-20 0 440 400" xmlns="http://www.w3.org/2000/svg" role="img"
+                aria-label="Clickable cat character">
+
+                <!-- 바닥 그림자 -->
+                <ellipse cx="200" cy="388" rx="125" ry="10" fill="#000" opacity=".12" />
+
+                <!-- 꼬리 (클릭) -->
+                <a href="#guide-tail" class="part" aria-label="View tail guide">
+                    <g class="wag">
+                        <g class="shape">
+                            <path d="M270 340 C 370 350, 400 250, 340 190" fill="none" stroke="#f0a24b"
+                                stroke-width="30" stroke-linecap="round" />
+                            <circle cx="340" cy="190" r="15" fill="#8a5a2b" />
+                        </g>
+                    </g>
+                </a>
+
+                <!-- 몸 -->
+                <ellipse cx="200" cy="300" rx="95" ry="85" fill="#f0a24b" />
+                <ellipse cx="200" cy="322" rx="55" ry="58" fill="#fff3df" />
+                <ellipse cx="165" cy="375" rx="28" ry="15" fill="#f7d9a8" />
+                <ellipse cx="235" cy="375" rx="28" ry="15" fill="#f7d9a8" />
+
+                <!-- 귀 (클릭) -->
+                <a href="#guide-ears" class="part" aria-label="View ears guide">
+                    <g class="shape">
+                        <polygon points="108,130 112,45 186,92" fill="#f0a24b" stroke="#f0a24b" stroke-width="10"
+                            stroke-linejoin="round" />
+                        <polygon points="124,112 126,68 166,95" fill="#f4a7a0" />
+                        <polygon points="292,130 288,45 214,92" fill="#f0a24b" stroke="#f0a24b" stroke-width="10"
+                            stroke-linejoin="round" />
+                        <polygon points="276,112 274,68 234,95" fill="#f4a7a0" />
+                    </g>
+                </a>
+
+                <!-- 머리 -->
+                <ellipse cx="200" cy="175" rx="108" ry="92" fill="#f0a24b" />
+                <g stroke="#c97a2a" stroke-width="6" stroke-linecap="round">
+                    <line x1="200" y1="100" x2="200" y2="124" />
+                    <line x1="178" y1="104" x2="182" y2="122" />
+                    <line x1="222" y1="104" x2="218" y2="122" />
+                </g>
+
+                <!-- 수염 (장식) -->
+                <g stroke="#4a3524" stroke-width="2.5" stroke-linecap="round" pointer-events="none">
+                    <line x1="150" y1="205" x2="95" y2="195" />
+                    <line x1="150" y1="213" x2="95" y2="217" />
+                    <line x1="250" y1="205" x2="305" y2="195" />
+                    <line x1="250" y1="213" x2="305" y2="217" />
+                </g>
+
+                <!-- 눈 (클릭) -->
+                <a href="#guide-eyes" class="part" aria-label="View eyes guide">
+                    <g class="shape">
+                        <ellipse cx="158" cy="172" rx="20" ry="24" fill="#7fc98a" stroke="#4a3524" stroke-width="3" />
+                        <ellipse cx="158" cy="172" rx="7" ry="18" fill="#2b1d12" />
+                        <circle cx="152" cy="163" r="4" fill="#fff" />
+                        <ellipse cx="242" cy="172" rx="20" ry="24" fill="#7fc98a" stroke="#4a3524" stroke-width="3" />
+                        <ellipse cx="242" cy="172" rx="7" ry="18" fill="#2b1d12" />
+                        <circle cx="236" cy="163" r="4" fill="#fff" />
+                    </g>
+                </a>
+
+                <!-- 입 (클릭) -->
+
+                <path d="M190 198 h20 l-10 12 z" fill="#e8837c" stroke="#e8837c" stroke-width="4"
+                    stroke-linejoin="round" />
+                <path d="M200 210 v8 M200 218 q-14 14 -28 4 M200 218 q14 14 28 4" stroke="#4a3524" stroke-width="3.5"
+                    fill="none" stroke-linecap="round" />
+            </svg>
+        </section>
+
+        <!-- 오른쪽: 메뉴 버튼 -->
+        <aside class="panel">
+            <p class="tag">CAT FIELD GUIDE</p>
+            <h1>Cat Behavior<br>FIELD Guide</h1>
+            <p class="desc">Tails, ears, eyes<br>Learn to read the signals your cat sends.</p>
+
+            <a href="#guide-ears" class="btn btn-guide">Browse the Guide</a>
+            <a href="quiz.html" class="btn btn-quiz">Take the Quiz</a>
+        </aside>
+
+    </div>
+
+    <!-- ===== Ears 도감 창 ===== -->
+    <div class="overlay" id="guide-ears">
+        <a class="outside" href="#" aria-label="Close" tabindex="-1"></a>
+        <div class="window guide-window">
+            <a class="close-btn" href="#" aria-label="Close">×</a>
+            <h2>Ears</h2>
+            <div class="part-tabs">
+                <a class="part-tab active" href="#guide-ears">
+                    <svg viewBox="0 0 48 48" aria-hidden="true">
+                        <polygon points="8,42 12,6 42,30" fill="#f0a24b" stroke="#4a3524" stroke-width="3"
+                            stroke-linejoin="round" />
+                        <polygon points="16,34 18,17 31,27" fill="#f4a7a0" />
+                    </svg>
+                    Ears
+                </a>
+                <a class="part-tab" href="#guide-eyes">
+                    <svg viewBox="0 0 48 48" aria-hidden="true">
+                        <ellipse cx="24" cy="24" rx="18" ry="13" fill="#7fc98a" stroke="#4a3524" stroke-width="3" />
+                        <ellipse cx="24" cy="24" rx="4.5" ry="11" fill="#2b1d12" />
+                        <circle cx="19" cy="18" r="3" fill="#fff" />
+                    </svg>
+                    Eyes
+                </a>
+                <a class="part-tab" href="#guide-tail">
+                    <svg viewBox="0 0 48 48" aria-hidden="true">
+                        <path d="M9 40 C 36 44, 44 22, 31 9" fill="none" stroke="#4a3524" stroke-width="13"
+                            stroke-linecap="round" />
+                        <path d="M9 40 C 36 44, 44 22, 31 9" fill="none" stroke="#f0a24b" stroke-width="7"
+                            stroke-linecap="round" />
+                    </svg>
+                    Tail
+                </a>
+            </div>
+            <div class="box-grid">
+                <button class="num-box" popovertarget="ear-1">1</button>
+                <button class="num-box" popovertarget="ear-2">2</button>
+                <button class="num-box" popovertarget="ear-3">3</button>
+                <button class="num-box" popovertarget="ear-4">4</button>
+                <button class="num-box" popovertarget="ear-5">5</button>
+                <button class="num-box" popovertarget="ear-6">6</button>
+                <button class="num-box" popovertarget="ear-7">7</button>
+                <button class="num-box" popovertarget="ear-8">8</button>
+                <button class="num-box" popovertarget="ear-9">9</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- ===== Eyes 도감 창 ===== -->
+    <div class="overlay" id="guide-eyes">
+        <a class="outside" href="#" aria-label="Close" tabindex="-1"></a>
+        <div class="window guide-window">
+            <a class="close-btn" href="#" aria-label="Close">×</a>
+            <h2>Eyes</h2>
+            <div class="part-tabs">
+                <a class="part-tab" href="#guide-ears">
+                    <svg viewBox="0 0 48 48" aria-hidden="true">
+                        <polygon points="8,42 12,6 42,30" fill="#f0a24b" stroke="#4a3524" stroke-width="3"
+                            stroke-linejoin="round" />
+                        <polygon points="16,34 18,17 31,27" fill="#f4a7a0" />
+                    </svg>
+                    Ears
+                </a>
+                <a class="part-tab active" href="#guide-eyes">
+                    <svg viewBox="0 0 48 48" aria-hidden="true">
+                        <ellipse cx="24" cy="24" rx="18" ry="13" fill="#7fc98a" stroke="#4a3524" stroke-width="3" />
+                        <ellipse cx="24" cy="24" rx="4.5" ry="11" fill="#2b1d12" />
+                        <circle cx="19" cy="18" r="3" fill="#fff" />
+                    </svg>
+                    Eyes
+                </a>
+                <a class="part-tab" href="#guide-tail">
+                    <svg viewBox="0 0 48 48" aria-hidden="true">
+                        <path d="M9 40 C 36 44, 44 22, 31 9" fill="none" stroke="#4a3524" stroke-width="13"
+                            stroke-linecap="round" />
+                        <path d="M9 40 C 36 44, 44 22, 31 9" fill="none" stroke="#f0a24b" stroke-width="7"
+                            stroke-linecap="round" />
+                    </svg>
+                    Tail
+                </a>
+            </div>
+            <div class="box-grid">
+                <button class="num-box" popovertarget="eye-1">1</button>
+                <button class="num-box" popovertarget="eye-2">2</button>
+                <button class="num-box" popovertarget="eye-3">3</button>
+                <button class="num-box" popovertarget="eye-4">4</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- ===== Tail 도감 창 ===== -->
+    <div class="overlay" id="guide-tail">
+        <a class="outside" href="#" aria-label="Close" tabindex="-1"></a>
+        <div class="window guide-window">
+            <a class="close-btn" href="#" aria-label="Close">×</a>
+            <h2>Tail</h2>
+            <div class="part-tabs">
+                <a class="part-tab" href="#guide-ears">
+                    <svg viewBox="0 0 48 48" aria-hidden="true">
+                        <polygon points="8,42 12,6 42,30" fill="#f0a24b" stroke="#4a3524" stroke-width="3"
+                            stroke-linejoin="round" />
+                        <polygon points="16,34 18,17 31,27" fill="#f4a7a0" />
+                    </svg>
+                    Ears
+                </a>
+                <a class="part-tab" href="#guide-eyes">
+                    <svg viewBox="0 0 48 48" aria-hidden="true">
+                        <ellipse cx="24" cy="24" rx="18" ry="13" fill="#7fc98a" stroke="#4a3524" stroke-width="3" />
+                        <ellipse cx="24" cy="24" rx="4.5" ry="11" fill="#2b1d12" />
+                        <circle cx="19" cy="18" r="3" fill="#fff" />
+                    </svg>
+                    Eyes
+                </a>
+                <a class="part-tab active" href="#guide-tail">
+                    <svg viewBox="0 0 48 48" aria-hidden="true">
+                        <path d="M9 40 C 36 44, 44 22, 31 9" fill="none" stroke="#4a3524" stroke-width="13"
+                            stroke-linecap="round" />
+                        <path d="M9 40 C 36 44, 44 22, 31 9" fill="none" stroke="#f0a24b" stroke-width="7"
+                            stroke-linecap="round" />
+                    </svg>
+                    Tail
+                </a>
+            </div>
+            <div class="box-grid">
+                <button class="num-box" popovertarget="tail-1">1</button>
+                <button class="num-box" popovertarget="tail-2">2</button>
+                <button class="num-box" popovertarget="tail-3">3</button>
+                <button class="num-box" popovertarget="tail-4">4</button>
+                <button class="num-box" popovertarget="tail-5">5</button>
+                <button class="num-box" popovertarget="tail-6">6</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Ears 1 -->
+    <div class="window detail-window" id="ear-1" popover>
+        <button class="close-btn" popovertarget="ear-1" popovertargetaction="hide" aria-label="Close">×</button>
+        <p class="detail-no">No. 01</p>
+        <div class="image-slot"><!-- 이미지: <img src="images/ear-1.jpg" alt="Happy to See You"> --></div>
+        <h3>Happy to See You</h3>
+        <p class="detail-says">“Oh, it’s you! Hello!”</p>
+        <p>Ears stand tall and point forward. Your cat is relaxed, friendly, and glad you are here.</p>
+        <div class="minimap-box">
+            <div class="minimap">
+                <span class="on"></span><span></span><span></span>
+                <span></span><span></span><span></span>
+                <span></span><span></span><span></span>
+            </div>
+            <p>→ more aggressive<br>↓ more fearful</p>
+        </div>
+    </div>
+
+    <!-- Ears 2 -->
+    <div class="window detail-window" id="ear-2" popover>
+        <button class="close-btn" popovertarget="ear-2" popovertargetaction="hide" aria-label="Close">×</button>
+        <p class="detail-no">No. 02</p>
+        <div class="image-slot"><!-- 이미지: <img src="images/ear-2.jpg" alt="Listening Elsewhere"> --></div>
+        <h3>Listening Elsewhere</h3>
+        <p class="detail-says">“Wait, did I hear something?”</p>
+        <p>Ears turn partly backward. Your cat is curious, and part of its attention is on a sound behind it.</p>
+        <div class="minimap-box">
+            <div class="minimap">
+                <span></span><span class="on"></span><span></span>
+                <span></span><span></span><span></span>
+                <span></span><span></span><span></span>
+            </div>
+            <p>→ more aggressive<br>↓ more fearful</p>
+        </div>
+    </div>
+
+    <!-- Ears 3 -->
+    <div class="window detail-window" id="ear-3" popover>
+        <button class="close-btn" popovertarget="ear-3" popovertargetaction="hide" aria-label="Close">×</button>
+        <p class="detail-no">No. 03</p>
+        <div class="image-slot"><!-- 이미지: <img src="images/ear-3.jpg" alt="On Alert"> --></div>
+        <h3>On Alert</h3>
+        <p class="detail-says">“Hmm, what is that?”</p>
+        <p>Ears stay upright but tilt back. Your cat is sizing up something that might be a threat and staying cautious.
+        </p>
+        <div class="minimap-box">
+            <div class="minimap">
+                <span></span><span></span><span class="on"></span>
+                <span></span><span></span><span></span>
+                <span></span><span></span><span></span>
+            </div>
+            <p>→ more aggressive<br>↓ more fearful</p>
+        </div>
+    </div>
+
+    <!-- Ears 4 -->
+    <div class="window detail-window" id="ear-4" popover>
+        <button class="close-btn" popovertarget="ear-4" popovertargetaction="hide" aria-label="Close">×</button>
+        <p class="detail-no">No. 04</p>
+        <div class="image-slot"><!-- 이미지: <img src="images/ear-4.jpg" alt="A Little Uneasy"> --></div>
+        <h3>A Little Uneasy</h3>
+        <p class="detail-says">“I’m not so sure about this…”</p>
+        <p>Ears point out to the sides. This is a mild sign of nervousness: your cat feels a bit unsettled.</p>
+        <div class="minimap-box">
+            <div class="minimap">
+                <span></span><span></span><span></span>
+                <span class="on"></span><span></span><span></span>
+                <span></span><span></span><span></span>
+            </div>
+            <p>→ more aggressive<br>↓ more fearful</p>
+        </div>
+    </div>
+
+    <!-- Ears 5 -->
+    <div class="window detail-window" id="ear-5" popover>
+        <button class="close-btn" popovertarget="ear-5" popovertargetaction="hide" aria-label="Close">×</button>
+        <p class="detail-no">No. 05</p>
+        <div class="image-slot"><!-- 이미지: <img src="images/ear-5.jpg" alt="Playful but Checking"> --></div>
+        <h3>Playful but Checking</h3>
+        <p class="detail-says">“Fun… but let me watch your reaction.”</p>
+        <p>Ears are half flattened and half turned back. Common during play or exploring, when your cat is also reading
+            the mood.</p>
+        <div class="minimap-box">
+            <div class="minimap">
+                <span></span><span></span><span></span>
+                <span></span><span class="on"></span><span></span>
+                <span></span><span></span><span></span>
+            </div>
+            <p>→ more aggressive<br>↓ more fearful</p>
+        </div>
+    </div>
+
+    <!-- Ears 6 -->
+    <div class="window detail-window" id="ear-6" popover>
+        <button class="close-btn" popovertarget="ear-6" popovertargetaction="hide" aria-label="Close">×</button>
+        <p class="detail-no">No. 06</p>
+        <div class="image-slot"><!-- 이미지: <img src="images/ear-6.jpg" alt="Back Off"> --></div>
+        <h3>Back Off</h3>
+        <p class="detail-says">“Do you want a fight?”</p>
+        <p>Ears lie flat against the head. Your cat is irritated and ready to defend itself, so give it space.</p>
+        <div class="minimap-box">
+            <div class="minimap">
+                <span></span><span></span><span></span>
+                <span></span><span></span><span class="on"></span>
+                <span></span><span></span><span></span>
+            </div>
+            <p>→ more aggressive<br>↓ more fearful</p>
+        </div>
+    </div>
+
+    <!-- Ears 7 -->
+    <div class="window detail-window" id="ear-7" popover>
+        <button class="close-btn" popovertarget="ear-7" popovertargetaction="hide" aria-label="Close">×</button>
+        <p class="detail-no">No. 07</p>
+        <div class="image-slot"><!-- 이미지: <img src="images/ear-7.jpg" alt="Scared, Stay Away"> --></div>
+        <h3>Scared, Stay Away</h3>
+        <p class="detail-says">“I’m terrified! Go away!”</p>
+        <p>Ears are flattened and the pupils are wide open. This is intense fear, and a cornered cat may hiss or lash
+            out.</p>
+        <div class="minimap-box">
+            <div class="minimap">
+                <span></span><span></span><span></span>
+                <span></span><span></span><span></span>
+                <span class="on"></span><span></span><span></span>
+            </div>
+            <p>→ more aggressive<br>↓ more fearful</p>
+        </div>
+    </div>
+
+    <!-- Ears 8 -->
+    <div class="window detail-window" id="ear-8" popover>
+        <button class="close-btn" popovertarget="ear-8" popovertargetaction="hide" aria-label="Close">×</button>
+        <p class="detail-no">No. 08</p>
+        <div class="image-slot"><!-- 이미지: <img src="images/ear-8.jpg" alt="Anxious and Frightened"> --></div>
+        <h3>Anxious and Frightened</h3>
+        <p class="detail-says">“I’m worried… this is scary.”</p>
+        <p>Pupils are wide and the ears are half flat. Your cat is anxious. Stay calm and do not push it.</p>
+        <div class="minimap-box">
+            <div class="minimap">
+                <span></span><span></span><span></span>
+                <span></span><span></span><span></span>
+                <span></span><span class="on"></span><span></span>
+            </div>
+            <p>→ more aggressive<br>↓ more fearful</p>
+        </div>
+    </div>
+
+    <!-- Ears 9 -->
+    <div class="window detail-window" id="ear-9" popover>
+        <button class="close-btn" popovertarget="ear-9" popovertargetaction="hide" aria-label="Close">×</button>
+        <p class="detail-no">No. 09</p>
+        <div class="image-slot"><!-- 이미지: <img src="images/ear-9.jpg" alt="Ready to Bite"> --></div>
+        <h3>Ready to Bite</h3>
+        <p class="detail-says">“Come closer and I’ll bite!”</p>
+        <p>Ears rotate so the backs show. Aggression is at its peak, and a bite or scratch can come at any moment.</p>
+        <div class="minimap-box">
+            <div class="minimap">
+                <span></span><span></span><span></span>
+                <span></span><span></span><span></span>
+                <span></span><span></span><span class="on"></span>
+            </div>
+            <p>→ more aggressive<br>↓ more fearful</p>
+        </div>
+    </div>
+
+    <!-- Eyes 1 -->
+    <div class="window detail-window" id="eye-1" popover>
+        <button class="close-btn" popovertarget="eye-1" popovertargetaction="hide" aria-label="Close">×</button>
+        <p class="detail-no">No. 01</p>
+        <div class="image-slot"><!-- 이미지: <img src="images/eye-1.jpg" alt="Calm and Resting"> --></div>
+        <h3>Calm and Resting</h3>
+        <p class="detail-says">“Ahh… this feels nice.”</p>
+        <p>The pupils shrink to thin slits. You see this when your cat is resting or sitting in bright light. It is
+            fully relaxed.</p>
+    </div>
+
+    <!-- Eyes 2 -->
+    <div class="window detail-window" id="eye-2" popover>
+        <button class="close-btn" popovertarget="eye-2" popovertargetaction="hide" aria-label="Close">×</button>
+        <p class="detail-no">No. 02</p>
+        <div class="image-slot"><!-- 이미지: <img src="images/eye-2.jpg" alt="Relaxed but Watching"> --></div>
+        <h3>Relaxed but Watching</h3>
+        <p class="detail-says">“I’m chilling, but I’m still keeping an eye out.”</p>
+        <p>The pupils are a little bigger. Your cat is relaxed but staying on guard. It is still comfortable at this
+            stage.</p>
+    </div>
+
+    <!-- Eyes 3 -->
+    <div class="window detail-window" id="eye-3" popover>
+        <button class="close-btn" popovertarget="eye-3" popovertargetaction="hide" aria-label="Close">×</button>
+        <p class="detail-no">No. 03</p>
+        <div class="image-slot"><!-- 이미지: <img src="images/eye-3.jpg" alt="Strong Feelings, Held In"> --></div>
+        <h3>Strong Feelings, Held In</h3>
+        <p class="detail-says">“I’m really feeling this, but I’ve got it under control.”</p>
+        <p>The pupils are much bigger. Your cat feels something intense but is still controlling itself. It can mean
+            excitement over food, or irritation and a short temper.</p>
+    </div>
+
+    <!-- Eyes 4 -->
+    <div class="window detail-window" id="eye-4" popover>
+        <button class="close-btn" popovertarget="eye-4" popovertargetaction="hide" aria-label="Close">×</button>
+        <p class="detail-no">No. 04</p>
+        <div class="image-slot"><!-- 이미지: <img src="images/eye-4.jpg" alt="Overwhelmed"> --></div>
+        <h3>Overwhelmed</h3>
+        <p class="detail-says">“I can’t hold it in!”</p>
+        <p>The pupils are huge. Your cat feels emotions so strongly that it cannot control its behavior. It may be
+            panicked, or overexcited from play. What it does next is hard to predict, so give it space.</p>
+    </div>
+
+    <!-- Tail 1 -->
+    <div class="window detail-window" id="tail-1" popover>
+        <button class="close-btn" popovertarget="tail-1" popovertargetaction="hide" aria-label="Close">×</button>
+        <p class="detail-no">No. 01</p>
+        <div class="image-slot"><!-- 이미지: <img src="images/tail-1.jpg" alt="Friendly Greeting"> --></div>
+        <h3>Friendly Greeting</h3>
+        <p class="detail-says">“Hi! I’m so glad to see you!”</p>
+        <p>The tail points straight up, often with a slight curve at the tip like a question mark. This is a friendly
+            hello. Your cat is happy to see you and feels confident.</p>
+    </div>
+
+    <!-- Tail 2 -->
+    <div class="window detail-window" id="tail-2" popover>
+        <button class="close-btn" popovertarget="tail-2" popovertargetaction="hide" aria-label="Close">×</button>
+        <p class="detail-no">No. 02</p>
+        <div class="image-slot"><!-- 이미지: <img src="images/tail-2.jpg" alt="Play Invitation or Wariness"> --></div>
+        <h3>Play Invitation or Wariness</h3>
+        <p class="detail-says">“Wanna play? …Or wait, who are you?”</p>
+        <p>The tail curls up in a U shape, like an arch. Toward a close friend, it is an invitation to play. Toward an
+            unfamiliar cat or something new, it is a sign of wariness.</p>
+    </div>
+
+    <!-- Tail 3 -->
+    <div class="window detail-window" id="tail-3" popover>
+        <button class="close-btn" popovertarget="tail-3" popovertargetaction="hide" aria-label="Close">×</button>
+        <p class="detail-no">No. 03</p>
+        <div class="image-slot"><!-- 이미지: <img src="images/tail-3.jpg" alt="Wrapped Around the Body"> --></div>
+        <h3>Wrapped Around the Body</h3>
+        <p class="detail-says">“I’m settled in… I think.”</p>
+        <p>The tail wraps around the body or front paws. If it is loose and the eyes are half closed, your cat is calm
+            and comfortable. If the tail is pressed tight to the body and your cat is crouched and barely moving, it may
+            be anxious or uncomfortable.</p>
+    </div>
+
+    <!-- Tail 4 -->
+    <div class="window detail-window" id="tail-4" popover>
+        <button class="close-btn" popovertarget="tail-4" popovertargetaction="hide" aria-label="Close">×</button>
+        <p class="detail-no">No. 04</p>
+        <div class="image-slot"><!-- 이미지: <img src="images/tail-4.jpg" alt="Low or Tucked Away"> --></div>
+        <h3>Low or Tucked Away</h3>
+        <p class="detail-says">“I’m scared… I want to disappear.”</p>
+        <p>The tail hangs low or tucks between the legs. This points to fear, shrinking back, tension, or a wish to
+            avoid something. Give your cat room and a safe place to retreat.</p>
+    </div>
+
+    <!-- Tail 5 -->
+    <div class="window detail-window" id="tail-5" popover>
+        <button class="close-btn" popovertarget="tail-5" popovertargetaction="hide" aria-label="Close">×</button>
+        <p class="detail-no">No. 05</p>
+        <div class="image-slot"><!-- 이미지: <img src="images/tail-5.jpg" alt="Quivering Tail"> --></div>
+        <h3>Quivering Tail</h3>
+        <p class="detail-says">“So happy to see you! This place is mine!”</p>
+        <p>The tail shakes or quivers. It can be an excited hello to someone your cat loves, and it can also be a way of
+            marking territory. Check the rest of the body to tell which.</p>
+    </div>
+
+    <!-- Tail 6 -->
+    <div class="window detail-window" id="tail-6" popover>
+        <button class="close-btn" popovertarget="tail-6" popovertargetaction="hide" aria-label="Close">×</button>
+        <p class="detail-no">No. 06</p>
+        <div class="image-slot"><!-- 이미지: <img src="images/tail-6.jpg" alt="Focused and Listening"> --></div>
+        <h3>Focused and Listening</h3>
+        <p class="detail-says">“Ooh… what was that?”</p>
+        <p>The tail sways gently or only the tip twitches. Your cat is focused on something, like a bird outside the
+            window or a toy, or it is noticing sounds around it.</p>
+    </div>
+
+</body>
+
+</html>
