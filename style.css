@@ -415,3 +415,27 @@ a.close-btn {
 .window[popover]::backdrop {
     background: rgba(74, 53, 36, 0.35);
 }
+
+/* ---------- 고양이 발바닥 마우스 커서 ---------- */
+:root {
+    /* 평소 커서: 연한 분홍 발바닥 */
+    --paw: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='32' height='32' viewBox='0 0 32 32'><g fill='%23f4a7a0' stroke='%234a3524' stroke-width='1.5'><ellipse cx='16' cy='21' rx='8' ry='6.5'/><circle cx='6' cy='14' r='3.2'/><circle cx='12' cy='8' r='3.2'/><circle cx='20' cy='8' r='3.2'/><circle cx='26' cy='14' r='3.2'/></g></svg>") 16 16, auto;
+
+    /* 클릭할 수 있는 곳 위: 진한 주황 발바닥 */
+    --paw-click: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='32' height='32' viewBox='0 0 32 32'><g fill='%23ef9a82' stroke='%234a3524' stroke-width='1.5'><ellipse cx='16' cy='21' rx='8' ry='6.5'/><circle cx='6' cy='14' r='3.2'/><circle cx='12' cy='8' r='3.2'/><circle cx='20' cy='8' r='3.2'/><circle cx='26' cy='14' r='3.2'/></g></svg>") 16 16, pointer;
+}
+
+html,
+body {
+    cursor: var(--paw);
+}
+
+a,
+button,
+.part,
+.btn,
+.part-tab,
+.num-box,
+.close-btn {
+    cursor: var(--paw-click);
+}
