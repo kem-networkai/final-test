@@ -407,6 +407,8 @@ a.close-btn {
     margin: auto;
     width: calc(100% - 32px);
     height: fit-content;
+    padding: 28px 24px 24px;
+    border: none;
     color: #4a3524;
 }
 
