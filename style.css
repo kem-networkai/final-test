@@ -53,7 +53,6 @@ body {
 
 .hint {
     background: rgba(255, 250, 240, 0.9);
-    border: 2px solid #4a3524;
     border-radius: 999px;
     padding: 8px 18px;
     font-size: 0.9rem;
@@ -107,11 +106,9 @@ body {
 /* ---------- 오른쪽 메뉴 ---------- */
 .panel {
     background: rgba(255, 250, 240, 0.9);
-    border: 3px solid #4a3524;
     border-radius: 24px;
     padding: 36px 28px;
     text-align: center;
-    box-shadow: 8px 8px 0 rgba(74, 53, 36, 0.25);
 }
 
 .panel .tag {
@@ -136,26 +133,28 @@ body {
     display: block;
     margin-top: 14px;
     padding: 16px 20px;
-    border: 3px solid #4a3524;
     border-radius: 16px;
     font-size: 1.1rem;
     font-weight: 700;
     color: #4a3524;
     text-decoration: none;
-    transition: transform 0.15s, box-shadow 0.15s;
-}
-
-.btn:hover {
-    transform: translate(-2px, -2px);
-    box-shadow: 4px 4px 0 #4a3524;
+    transition: background 0.15s;
 }
 
 .btn-guide {
     background: #f4c978;
 }
 
+.btn-guide:hover {
+    background: #eab55a;
+}
+
 .btn-quiz {
     background: #ef9a82;
+}
+
+.btn-quiz:hover {
+    background: #e5836a;
 }
 
 /* ---------- 모바일/좁은 화면: 위아래로 쌓기 ---------- */
@@ -212,9 +211,7 @@ body {
     padding: 28px 24px 24px;
     line-height: 1.6;
     background: #fffaf0;
-    border: 3px solid #4a3524;
     border-radius: 24px;
-    box-shadow: 8px 8px 0 rgba(74, 53, 36, 0.3);
 }
 
 .guide-window {
@@ -231,13 +228,14 @@ body {
     right: 14px;
     width: 36px;
     height: 36px;
-    border: 2px solid #4a3524;
+    border: none;
     border-radius: 50%;
-    background: #fff;
+    background: #fbe9c4;
     color: #4a3524;
     font-size: 1.3rem;
     line-height: 1;
     cursor: pointer;
+    transition: background 0.15s;
 }
 
 .close-btn:hover {
@@ -264,14 +262,15 @@ body {
     align-items: center;
     gap: 4px;
     padding: 8px 4px;
-    border: 3px solid #4a3524;
+    border: none;
     border-radius: 14px;
-    background: #fff;
+    background: #fbeccd;
     color: #4a3524;
     font-family: inherit;
     font-size: 0.85rem;
     font-weight: 700;
     cursor: pointer;
+    transition: background 0.15s;
 }
 
 .part-tab svg {
@@ -280,11 +279,11 @@ body {
 }
 
 .part-tab:hover {
-    background: #fbe9c4;
+    background: #f7dca6;
 }
 
 .part-tab.active {
-    background: #f4c978;
+    background: #f0b95a;
 }
 
 /* 숫자 박스 */
@@ -297,20 +296,19 @@ body {
 .num-box {
     position: relative;
     aspect-ratio: 1 / 1;
-    border: 3px solid #4a3524;
+    border: none;
     border-radius: 16px;
-    background: #fff;
+    background: #fbeccd;
     color: #4a3524;
     font-family: Georgia, serif;
     font-size: 2.2rem;
     font-weight: 700;
     cursor: pointer;
-    transition: transform 0.15s, box-shadow 0.15s;
+    transition: background 0.15s;
 }
 
 .num-box:hover {
-    transform: translate(-2px, -2px);
-    box-shadow: 4px 4px 0 #4a3524;
+    background: #f4c978;
 }
 
 /* ---------- 상세 창 ---------- */
@@ -325,7 +323,6 @@ body {
     aspect-ratio: 4 / 3;
     margin-bottom: 14px;
     background: #fbe3d6;
-    border: 2px dashed #a0784f;
     border-radius: 14px;
 }
 
@@ -374,7 +371,6 @@ body {
 
 .minimap span.on {
     background: #ef9a82;
-    outline: 2px solid #4a3524;
 }
 
 /* ---------- JavaScript 없이 창 열고 닫기 ---------- */
